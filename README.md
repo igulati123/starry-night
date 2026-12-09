@@ -12,8 +12,8 @@ Hover over the artwork or use Tab to reach **Pause**, **Replay** and **Sound**. 
 
 ## Inside the renderer
 
-- **starry_night.js** constructs seeded pixel strokes, assigns each a drawing time, and accumulates them on a second canvas. The moving highlights are redrawn separately each frame.
-- **palette.js** stores a 96 Ã— 76 color sample of the supplied painting reproduction. The sky uses its brightness variations to shape the blue threads.
+- **palette.js** encodes 31,600 sampled cells from the supplied painting. Each cell carries a pigment, a brush direction estimated from nearby color changes, and a reveal stage. The 800 × 632 canvas preserves the landscape composition.
+- **starry_night.js** draws stepped pixel glyphs into a cached canvas. Glints travel along the brush directions through the finished sky, cypress and village.
 - **player.js** synchronizes the seven stages, terminal readout, code panel, controls and audio.
 
 ## References

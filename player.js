@@ -4,15 +4,11 @@ const get=id=>document.getElementById(id);
 const audio=document.querySelector("audio");
 const bars=document.querySelector("i"), listing=document.querySelector("pre");
 const notes=["lay the sky in blue threads","turn the wind round two vortices","light the stars in broken rings","cut a crescent from the gold disc","trace the ridges above the valley","light the windows below the steeple","grow the cypress like a dark flame"];
-const samples=[
- ["const value = sampledBlue(x,y);","const level = Math.floor(value * 4.4 + wind);","dash(t, x, y, angle, length, blues[level]);"],
- ["const a = offset + p * tau * turn;","const r = (1 - p) * radius + track;","dash(t, cx + r*cos(a), cy + r*sin(a), a + PI/2);"],
- ["const d = Math.hypot(x,y) / radius;","const band = Math.cos(d * 27);","halo(cx, cy, radius, start, false);"],
- ["const cut = Math.hypot(x-r*.24, y+r*.14) < r*.44;","const ink = cut ? shadow : gold;","halo(649, 87, 82, start, true);"],
- ["const top = ridge(x);","const line = Math.sin((y-top)*.115 + wind);","dash(t, x, y, -.25, 3, stone);"],
- ["const roof = 3 + Math.min(j,w-j)*.55;","mark(t, x+j, y-roof, tile, 2, roof);","house(389, 600, 31, 13.35, true);"],
- ["const v = y / height;","const span = base * Math.pow(f,.73);","const t = 15.35 + (1-v)*2.32;","mark(t, x, y, bark, 3, 3);"]
-];
+const samples = stages.map(([name], index) => [
+  "const zone = "+index+"; // "+name,
+  "const sweep = phase(zone, u, v);",
+  "drawCell({i, under: false});"
+]);
 let t=0,prev=null,playing=true,sound=false,listingKey="";
 stages.forEach(()=>bars.append(document.createElement("em")));
 function show(){
